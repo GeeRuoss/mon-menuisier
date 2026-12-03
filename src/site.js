@@ -169,9 +169,21 @@
   function dejaVue() { try { return window.sessionStorage.getItem(CLE) === "1"; } catch (err) { return window.__mmBulleVue === true; } }
   function noterVue() { try { window.sessionStorage.setItem(CLE, "1"); } catch (err) { /* stockage indisponible */ } window.__mmBulleVue = true; }
 
+  // Le bouton flottant s'efface quand le bouton d'envoi du formulaire est à l'écran : une seule action à la fois.
+  var envoiVisible = false;
   function majFlottant() {
     if (!flottant) return;
-    flottant.classList.toggle("est-masque", menuOuvert() || champActif);
+    flottant.classList.toggle("est-masque", menuOuvert() || champActif || envoiVisible);
+  }
+  if ("IntersectionObserver" in window) {
+    var zonesEnvoi = document.querySelectorAll(".outil__envoi");
+    var visibles = new Set();
+    var guetteur = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (entree) { if (entree.isIntersecting) visibles.add(entree.target); else visibles.delete(entree.target); });
+      envoiVisible = visibles.size > 0;
+      majFlottant();
+    });
+    zonesEnvoi.forEach(function (zone) { guetteur.observe(zone); });
   }
 
   function fermerBulle() {
@@ -190,7 +202,7 @@
 
   function tenterBulle() {
     if (!bulle || dejaVue()) return;
-    if (menuOuvert() || champActif || document.hidden) { window.setTimeout(tenterBulle, 2000); return; }
+    if (menuOuvert() || champActif || envoiVisible || document.hidden) { window.setTimeout(tenterBulle, 2000); return; }
     if (recouvreAction()) { window.addEventListener("scroll", function () { window.setTimeout(tenterBulle, 400); }, { passive: true, once: true }); return; }
     bulle.hidden = false;
     noterVue();
