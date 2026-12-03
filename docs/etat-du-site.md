@@ -1,6 +1,8 @@
 # État du site Mon Menuisier
 
-Dernier point : 3 décembre 2026. Première version complète, publiée en aperçu non indexable.
+Dernier point : 3 décembre 2026. Première version complète, publiée en aperçu non indexable : https://geeruoss.github.io/mon-menuisier/
+
+Contrôles du 3 décembre sur l'aperçu publié : pages et image de partage en 200, adresse inexistante en 404, HTTPS forcé, `noindex` présent. Safari réel (simulateur iPhone 17, iOS 26.3) : accueil, formulaire et ouverture de WhatsApp avec le message prérempli. Le bouton d'envoi est un vrai lien `wa.me` mis à jour en direct (pas de `window.open`, que Safari peut bloquer).
 
 ## Ce qui existe
 
@@ -26,17 +28,17 @@ Dernier point : 3 décembre 2026. Première version complète, publiée en aper�
 | 11. Robots | Aperçu en `noindex, nofollow`. Production : `index, follow` avec `SITE_MODE=production`. |
 | 12. Alternatives aux images | Vérifié : textes alternatifs sur les images informatives. |
 | 13. Images | Vérifié : WebP en quatre largeurs, JPEG de secours, dimensions explicites. |
-| 14. Vitesse | À mesurer sur l'aperçu publié (PageSpeed). |
+| 14. Vitesse | Non mesurée : quota de l'API PageSpeed dépassé le 3 décembre. À refaire. |
 | 15. Contraste | Texte indigo nuit sur papier, sur orange et blanc sur indigo : supérieurs à 7:1. |
 | 16. Responsive | Vérifié sur 18 pages à 320, 390, 768, 1440 et 1920 px : aucun débordement. Émulation, pas un vrai téléphone. |
-| 17. Page 404 | Vérifié : page personnalisée, statut 404 à contrôler sur l'aperçu publié. |
+| 17. Page 404 | Vérifié : page personnalisée, statut 404 constaté sur l'aperçu publié. |
 | 18. Liens | Vérifié : `scripts/verifier.py` contrôle tous les liens internes et les images. |
 | 19. Formulaire | Vérifié : message composé, validation du nom, lien `wa.me` intercepté pendant les tests (aucun message envoyé). |
 | 20. Mesure d'audience | À compléter : aucun outil installé. À décider avec le client. |
 
 ## À confirmer avec le client
 
-- Téléphone : le site actuel et le véhicule affichent 079 852 45 77. Le numéro WhatsApp transmis est le 079 280 32 86. Lequel afficher pour les appels ?
+- Téléphone : le site actuel et le véhicule affichent 079 852 45 77. Le numéro WhatsApp transmis est le 079 280 32 86, dont le profil WhatsApp affiche un autre nom d'entreprise. Lequel afficher pour les appels ?
 - Les réponses des questions fréquentes et les listes de localités autour de Martigny, Sion, Monthey et Sierre.
 - Les photos sont des illustrations (Unsplash). À remplacer par de vraies photos de ses chantiers : voir `docs/medias.md`.
 - Numéro IDE et horaires, pour les mentions légales et la fiche Google.
