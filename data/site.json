@@ -1,0 +1,103 @@
+{
+  "entreprise": {
+    "nom": "Mon Menuisier",
+    "raison_sociale": "Mon Menuisier SA",
+    "signature": "Entretien et réparations",
+    "adresse": {
+      "rue": "Route du Brésil 6",
+      "npa": "1906",
+      "localite": "Charrat",
+      "canton": "VS",
+      "pays": "CH"
+    },
+    "telephone": {
+      "affichage": "079 852 45 77",
+      "lien": "+41798524577",
+      "source": "site Wix et véhicule, relevés le 03.12.2026"
+    },
+    "whatsapp": {
+      "affichage": "079 280 32 86",
+      "numero": "41792803286",
+      "source": "numéro transmis par Guillermo le 03.12.2026",
+      "message_direct": "Bonjour, j'ai une question pour Mon Menuisier."
+    },
+    "email": "info@mon-menuisier.ch",
+    "experience": "plus de 30 ans",
+    "zone": ["Martigny", "Sion", "Monthey", "Sierre"]
+  },
+  "site": {
+    "origine_production": "https://www.mon-menuisier.ch",
+    "chemin_apercu": "/mon-menuisier/",
+    "origine_apercu": "https://geeruoss.github.io",
+    "verification_google": "D_LGrgCc4c4Mq-goj4NUfVs3N-prxGp2as0rWcE8EWA",
+    "langue": "fr-CH"
+  },
+  "outil": {
+    "sujets": [
+      {
+        "cle": "porte",
+        "nom": "Porte",
+        "article": "une porte",
+        "soucis": [
+          "elle frotte ou ferme mal",
+          "serrure ou cylindre à changer",
+          "verrou ou judas à poser",
+          "joint à remplacer",
+          "clé manquante",
+          "après un cambriolage"
+        ]
+      },
+      {
+        "cle": "fenetre",
+        "nom": "Fenêtre",
+        "article": "une fenêtre",
+        "soucis": [
+          "elle ferme mal",
+          "courant d'air, joint usé",
+          "poignée ou ferrure dure",
+          "gâche usée ou cassée",
+          "après une effraction"
+        ]
+      },
+      {
+        "cle": "parquet",
+        "nom": "Parquet",
+        "article": "un parquet",
+        "soucis": [
+          "lames abîmées à réparer",
+          "nouveau parquet à poser",
+          "plinthes à poser"
+        ]
+      },
+      {
+        "cle": "cuisine",
+        "nom": "Cuisine",
+        "article": "une cuisine",
+        "soucis": [
+          "porte ou tiroir déréglé",
+          "charnière ou coulisse usée",
+          "caisson qui a pris l'eau",
+          "socle à remplacer",
+          "appareil en panne"
+        ]
+      },
+      {
+        "cle": "armoire",
+        "nom": "Armoire",
+        "article": "une armoire",
+        "soucis": [
+          "porte déréglée",
+          "charnière ou serrure à changer",
+          "clé manquante",
+          "porte abîmée à refaire"
+        ]
+      },
+      {
+        "cle": "autre",
+        "nom": "Autre chose",
+        "article": "un autre travail de menuiserie",
+        "soucis": []
+      }
+    ]
+  }
+}

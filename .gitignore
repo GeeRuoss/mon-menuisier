@@ -1,0 +1,21 @@
+.DS_Store
+__pycache__/
+*.pyc
+dist/
+.claude/
+
+# Sources de travail et documents privés : jamais publiés
+sources/
+medias/originaux-unsplash/
+etude-seo/
+tmp/
+
+# Fichiers sensibles
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets*
+credentials.json
+!.github/workflows/secrets-check.yml
