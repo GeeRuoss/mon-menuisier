@@ -61,6 +61,7 @@
     var zoneSoucis = outil.querySelector("[data-soucis]");
     var etapeSoucis = outil.querySelector("[data-etape-soucis]");
     var apercu = outil.querySelector("[data-apercu]");
+    var envoi = outil.querySelector("[data-envoi]");
     var vehicule = outil.querySelector("[data-vehicule]");
     var route = outil.querySelector(".outil__route");
 
@@ -110,10 +111,20 @@
       vehicule.style.setProperty("--decalage", Math.round(course * progres / 3) + "px");
     }
 
+    // Le bouton est un vrai lien : aucun navigateur ne le bloque comme une fenêtre surgissante.
     function maj() {
       var resultat = composer();
       apercu.textContent = resultat.texte;
+      if (envoi) envoi.href = "https://wa.me/" + donnees.numero + "?text=" + encodeURIComponent(resultat.texte);
       avancerVehicule(resultat.progres);
+    }
+
+    function valider() {
+      var champNom = form.elements.nom;
+      var vide = !champNom.value.trim();
+      champNom.setCustomValidity(vide ? "Indiquez votre nom pour que nous sachions qui rappeler." : "");
+      champNom.closest(".champ").classList.toggle("est-invalide", vide);
+      return form.reportValidity();
     }
 
     form.addEventListener("change", function (ev) {
@@ -123,13 +134,21 @@
     form.addEventListener("input", maj);
     window.addEventListener("resize", maj);
 
+    form.elements.nom.addEventListener("input", function () {
+      form.elements.nom.setCustomValidity("");
+      form.elements.nom.closest(".champ").classList.remove("est-invalide");
+    });
+
+    if (envoi) envoi.addEventListener("click", function (ev) {
+      maj();
+      if (!valider()) ev.preventDefault();
+    });
+
+    // Touche Entrée dans un champ : même contrôle, puis ouverture dans l'onglet courant.
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var champNom = form.elements.nom;
-      champNom.closest(".champ").classList.toggle("est-invalide", !champNom.value.trim());
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      var lien = "https://wa.me/" + donnees.numero + "?text=" + encodeURIComponent(composer().texte);
-      window.open(lien, "_blank", "noopener");
+      maj();
+      if (valider() && envoi) window.location.href = envoi.href;
     });
 
     // Sujet présélectionné depuis une page de prestation (?sujet=porte).

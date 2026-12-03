@@ -336,7 +336,7 @@ def outil(sujet_initial=None, titre="Qu'est-ce qui coince ?", niveau="h2"):
     for s in DONNEES["outil"]["sujets"]:
         coche = " checked" if s["cle"] == sujet_initial else ""
         tuiles.append(
-            f'<label class="tuile"><input class="tuile__champ" type="radio" name="sujet" value="{s["cle"]}"{coche} required>'
+            f'<label class="tuile"><input class="tuile__champ" type="radio" name="sujet" value="{s["cle"]}"{coche}>'
             f'<span class="tuile__face">{icone(s["cle"], 44)}<span>{e(s["nom"])}</span></span></label>')
     donnees = json.dumps({"numero": E["whatsapp"]["numero"], "sujets": DONNEES["outil"]["sujets"]}, ensure_ascii=False)
     return f"""<div class="outil" data-outil>
@@ -365,7 +365,7 @@ def outil(sujet_initial=None, titre="Qu'est-ce qui coince ?", niveau="h2"):
       <div class="outil__apercu">
         <p class="outil__bulle" data-apercu aria-live="polite">Bonjour, j'ai besoin d'un menuisier.</p>
       </div>
-      <button class="bouton bouton--whatsapp bouton--grand" type="submit">{icone('whatsapp', 28)}<span>Envoyer sur WhatsApp</span></button>
+      <a class="bouton bouton--whatsapp bouton--grand" href="{wa(E['whatsapp']['message_direct'])}" target="_blank" rel="noopener" data-envoi>{icone('whatsapp', 28)}<span>Envoyer sur WhatsApp</span></a>
     </div>
   </form>
   <noscript><p class="outil__secours">Écrivez-nous directement : <a href="{wa(E['whatsapp']['message_direct'])}">WhatsApp {e(E['whatsapp']['affichage'])}</a>, <a href="tel:{E['telephone']['lien']}">{e(E['telephone']['affichage'])}</a> ou <a href="mailto:{E['email']}">{e(E['email'])}</a>.</p></noscript>
