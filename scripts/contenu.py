@@ -229,7 +229,7 @@ ZONE = {
 
 FAQ_ACCUEIL = [
     ("Vous déplacez-vous pour un petit travail ?", "Oui, c'est même notre métier : l'entretien et les réparations. Une porte qui frotte, une fenêtre qui ferme mal, un tiroir qui ne coulisse plus."),
-    ("Où intervenez-vous ?", "De Monthey à Sierre, avec Martigny et Sion au centre. Nous sommes basés à Charrat."),
+    ("Où intervenez-vous ?", "Dans tout le Bas-Valais. Nous sommes basés à Charrat. Vous habitez un peu plus loin ? Demandez-nous."),
     ("Combien coûte une intervention ?", "Chaque demande reçoit une offre détaillée, sans engagement, établie dans les plus brefs délais."),
     ("Travaillez-vous pour les gérances ?", "Oui. Nous assurons l'entretien d'immeubles et les réparations de menuiserie pour les gérances comme pour les privés."),
     ("Comment vous joindre le plus vite ?", "Par WhatsApp avec une photo du problème, par téléphone ou par e-mail."),

@@ -403,13 +403,11 @@ def accueil():
         ("1 offre", "détaillée et sans engagement pour chaque demande, dans les plus brefs délais."),
     ]
     atouts_html = "".join(f'<li class="atouts__item"><strong class="atouts__chiffre">{e(c)}</strong><p>{e(t)}</p></li>' for c, t in atouts)
-    villes = "".join(f'<li><a class="pastille" href="{url(c)}">{e(n)}</a></li>' for n, c in [
-        ("Martigny", "menuisier-martigny/"), ("Sion", "menuisier-sion/"), ("Monthey", "zone-intervention/"), ("Sierre", "zone-intervention/")])
     corps = f"""
 <section class="hero hero--accueil">
   <div class="conteneur hero__grille">
     <div class="hero__texte">
-      <h1 class="titre-1">Le menuisier des <span class="insecable"><span class="surligne">réparations</span>,</span> de Martigny à Sion.</h1>
+      <h1 class="titre-1">Le menuisier des <span class="surligne">réparations</span> en <span class="insecable">Bas-Valais</span>.</h1>
       <p class="chapo">Portes, fenêtres, parquets, cuisines, armoires : on règle, on répare, on entretient. Pour les privés et les gérances.</p>
       <div class="actions">
         <a class="bouton bouton--orange" href="#demande">Décrire mon souci</a>
@@ -457,9 +455,9 @@ def accueil():
   <div class="conteneur duo">
     <div class="duo__visuel">{photo('martigny-batiaz', 'Le château de la Bâtiaz émergeant de la brume, au-dessus de Martigny')}</div>
     <div class="duo__texte">
-      <h2 class="titre-2">Basés à Charrat, on roule de Monthey à Sierre</h2>
-      <p class="chapo">Un service de proximité, avec Martigny et Sion au centre.</p>
-      <ul class="pastilles">{villes}</ul>
+      <h2 class="titre-2">Basés à Charrat, on se déplace dans tout le <span class="insecable">Bas-Valais</span></h2>
+      <p class="chapo">Un service de proximité, près de chez vous.</p>
+      <a class="bouton bouton--indigo" href="{url('zone-intervention/')}">Voir la zone d'intervention</a>
     </div>
   </div>
 </section>
@@ -477,8 +475,8 @@ def accueil():
 
 {faq_html(C.FAQ_ACCUEIL)}
 {bandeau_final()}"""
-    return page("", "Menuisier à Martigny et Sion : réparations | Mon Menuisier",
-                "Mon Menuisier SA, à Charrat : réparation et entretien de portes, fenêtres, parquets, cuisines et armoires. Pour les privés et les gérances, de Monthey à Sierre.",
+    return page("", "Menuisier en Bas-Valais : réparations | Mon Menuisier",
+                "Mon Menuisier SA, à Charrat : réparation et entretien de portes, fenêtres, parquets, cuisines et armoires en Bas-Valais. Pour les privés et les gérances.",
                 corps, ld=[ld_faq(C.FAQ_ACCUEIL)], classe="page-accueil")
 
 

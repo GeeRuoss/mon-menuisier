@@ -36,6 +36,10 @@ Contrôles du 3 décembre sur l'aperçu publié : pages et image de partage en 2
 | 19. Formulaire | Vérifié : message composé, validation du nom, lien `wa.me` intercepté pendant les tests (aucun message envoyé). |
 | 20. Mesure d'audience | À compléter : aucun outil installé. À décider avec le client. |
 
+## Zone annoncée
+
+Décision de Guillermo du 3 décembre 2026 : l'accueil et l'aperçu de partage annoncent « menuisier en Bas-Valais », sans citer Martigny ni Sion, tant que le client n'a pas précisé sa zone. Les pages Martigny, Sion et zone d'intervention existent encore avec leur contenu d'origine ; les ajuster quand la zone est confirmée.
+
 ## À confirmer avec le client
 
 - Téléphone : le site actuel et le véhicule affichent 079 852 45 77. Le numéro WhatsApp transmis est le 079 280 32 86, dont le profil WhatsApp affiche un autre nom d'entreprise. Lequel afficher pour les appels ?
